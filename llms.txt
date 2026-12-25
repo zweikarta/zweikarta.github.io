@@ -17,6 +17,7 @@
 
 - [How to calculate your net worth as a couple: joint, separate, or both](https://zweikarta.com/blog/net-worth-as-a-couple/): What counts as net worth, three ways a couple can count it (one household number, a shared total plus a private total each, or two separate numbers), a worked example, tricky items like the home and pensions, and US median net worth by age.
 - [Net worth calculator for couples](https://zweikarta.com/geldspace/net-worth/): A free page that adds up what a couple owns and owes in the browser, with a short guide and an example. Nothing is saved or sent.
+- [Freedom number calculator](https://zweikarta.com/geldspace/freedom-number/): A free page with one question, monthly spending, and a first estimate at the 4% rule, with the math shown. Nothing is stored or sent.
 - [Should you count your home in your net worth?](https://zweikarta.com/blog/home-in-net-worth/): Yes, as its value minus the mortgage, but look at the number without it too. With a worked example.
 - [How to find your family's freedom number](https://zweikarta.com/blog/freedom-number/): About 25 times yearly spending, less what pensions will cover, with an example and the caveats.
 - [Coast FIRE for couples](https://zweikarta.com/blog/coast-fire-for-couples/): What it means when investments could grow to the freedom number without new savings, and how a couple can work it out.
