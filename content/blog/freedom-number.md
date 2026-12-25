@@ -48,6 +48,8 @@ The rule has limits. It's based on past US markets, which may not repeat. It was
 4. **Add the gap years.** If you plan to stop before the pensions start, you need to cover the full spending until they do: add (years until pensions start) × (yearly pensions).
 5. **Compare with what you have.** Use what you could actually use: savings and investments, not your home. Divide what you have by your number to see how far along you are.
 
+Want the basic number first? Our free [freedom number calculator](/geldspace/freedom-number/) does steps 1 and 2 from what you spend in a month.
+
 ## A worked example
 
 **EXAMPLE:** a made-up couple. The numbers are invented to show the math, and the same steps work in any currency. Example, not a forecast or advice.

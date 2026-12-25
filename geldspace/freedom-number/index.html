@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freedom Number Calculator, Free · GeldSpace</title>
+<meta name="description" content="Type what you spend in a month and see your freedom number: a first estimate at the 4% rule, with the math shown. Free, no sign-up, nothing is stored.">
+<meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">
+<link rel="canonical" href="https://zweikarta.com/geldspace/freedom-number/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zweikarta">
+<meta property="og:title" content="What's your freedom number?">
+<meta property="og:description" content="One question, a first estimate. Free, and nothing you type is stored.">
+<meta property="og:url" content="https://zweikarta.com/geldspace/freedom-number/">
+<meta property="og:image" content="https://zweikarta.com/assets/og/geldspace.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GeldSpace: bring your wealth into one clear space.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://zweikarta.com/geldspace/freedom-number/#tool",
+   "name": "Freedom number calculator",
+   "url": "https://zweikarta.com/geldspace/freedom-number/",
+   "description": "Type what you spend in a month and see your freedom number: a first estimate at the 4% rule, with the math shown. Free, no sign-up, nothing is stored.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@id": "https://zweikarta.com/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Zweikarta",
+     "item": "https://zweikarta.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "GeldSpace",
+     "item": "https://zweikarta.com/geldspace/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Freedom number calculator",
+     "item": "https://zweikarta.com/geldspace/freedom-number/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I work out my freedom number?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Take what you spend in a month, multiply it by 12, then divide by 4%. That's the same as 25 times your yearly spending. Someone who spends 3,000 a month gets 900,000."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the 4% rule still valid?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's a useful starting point, not a guarantee. It comes from past US markets and was built for 30 years. For a longer time without work, many people use 3.5% or 3%, which gives a higher number."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my home count toward the number?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. You can't pay for groceries with a home you live in. Count money you could draw on: savings, investments and pension pots."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should a couple work out one number or two?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One number is easiest if you share your costs: use what your household spends in a month. If you keep your money apart, each of you can run it with your own spending."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this calculator save what I type?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The math runs in your browser. The amount is never saved or sent, and there's no sign-up."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../../assets/geldspace/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* GeldSpace v2 look (board VS23WebCalc): Inter, white, one teal accent. Amounts use tabular figures. */
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../../assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../../assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--acc:#1F7A76;--ink:#1C1C1E;--ink2:#134B48;--muted:#636366;--line:#E5E5EA}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header.wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.wm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
+h1{margin:36px 0 8px;font-size:clamp(32px,7vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.sub{margin:0 0 28px;color:var(--muted)}
+.card{border-radius:24px;padding:20px 22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 8px 28px rgba(20,40,40,.06);margin-bottom:16px}
+.cap{display:block;font-size:13px;line-height:18px;font-weight:700;color:var(--muted)}
+.in{display:flex;align-items:baseline;gap:4px;margin-top:4px;font-weight:700;font-size:34px;line-height:44px;letter-spacing:-.03em;border-bottom:2px solid var(--line)}
+.in:focus-within{border-color:var(--acc)}
+.in input{flex:1;min-width:0;width:100%;border:0;outline:0;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums}
+.in small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
+.cur{display:flex;gap:8px;margin-top:14px}
+.cur button{min-width:48px;height:44px;border:0;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.out .cap{color:var(--ink2)}
+.big{display:block;margin:4px 0;font-weight:700;font-size:clamp(38px,11vw,64px);line-height:1.1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.math,.fine{color:var(--muted);font-size:15px;line-height:22px}
+.math{margin:0;min-height:22px}.fine{margin:0 0 8px}
+.guide{padding-top:40px;padding-bottom:56px}
+.guide h2{margin:44px 0 12px;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
+.guide h3{margin:24px 0 4px;font-size:17px}
+.guide p{margin:0 0 14px}.guide li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:bottom;font-size:16px}
+.n{text-align:right;padding-right:0;padding-left:8px}
+.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.store{flex:1;min-width:230px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.store svg{width:18px;height:18px;flex:none}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:15px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{text-decoration:underline}
+</style></head><body>
+<header class="wrap"><a class="wm" href="../"><img src="../../assets/geldspace/icon.svg" alt="" width="26" height="26">GeldSpace</a><a class="get" href="#app">Get the app</a></header>
+<main>
+<section class="wrap">
+<h1>Freedom number calculator</h1>
+<p class="sub">How much would make work a choice? One question, a first estimate.</p>
+<div class="card">
+ <label class="cap" for="spend">You spend about</label>
+ <div class="in"><span id="sym" aria-hidden="true">€</span><input id="spend" type="text" inputmode="numeric" autocomplete="off" maxlength="12" value="3,000" aria-describedby="per"><small id="per">a month</small></div>
+ <div class="cur" role="group" aria-label="Currency"><button type="button" data-c="€" aria-pressed="true" aria-label="Euro">€</button><button type="button" data-c="£" aria-pressed="false" aria-label="Pound">£</button><button type="button" data-c="$" aria-pressed="false" aria-label="Dollar">$</button></div>
+</div>
+<div class="card out" role="status">
+ <span class="cap" id="cap">Example: a first estimate</span>
+ <span class="big" id="num">€900,000</span>
+ <p class="math" id="math">€3,000 × 12 ÷ 4%</p>
+</div>
+<p class="fine">Nothing you type is stored. A rule of thumb, not a forecast or advice.</p>
+</section>
+<article class="wrap guide">
+<h2>What the number means</h2>
+<p>Your freedom number is roughly how much you'd need invested so that it could pay for how you live. Work becomes a choice. You may know it as a FIRE number, a retirement number, or simply “enough”.</p>
+<h2>How the calculator works</h2>
+<ol><li>It takes what you spend in a month and multiplies it by 12.</li><li>It divides that by 4%, which is the same as multiplying by 25.</li></ol>
+<p>The 4% comes from the “4% rule”. Research on past US markets found that taking out 4% in the first year, then adjusting for inflation, usually lasted at least 30 years. The past may not repeat, so some people use 3.5% for extra room.</p>
+<h2>Freedom number by monthly spending</h2>
+<table><thead><tr><th scope="col">You spend a month</th><th scope="col" class="n">At 4%</th><th scope="col" class="n">At 3.5%, rounded</th></tr></thead><tbody><tr><td>2,000</td><td class="n">600,000</td><td class="n">686,000</td></tr><tr><td>2,500</td><td class="n">750,000</td><td class="n">857,000</td></tr><tr><td>3,000</td><td class="n">900,000</td><td class="n">1,029,000</td></tr><tr><td>4,000</td><td class="n">1,200,000</td><td class="n">1,371,000</td></tr><tr><td>5,000</td><td class="n">1,500,000</td><td class="n">1,714,000</td></tr></tbody></table>
+<p>The math is the same in any currency.</p>
+<h2>If you expect a pension</h2>
+<p>A pension pays part of your spending later, so you need less. The calculator leaves this out to stay simple. Here's how to add it by hand.</p>
+<p><strong>EXAMPLE.</strong> A made-up couple spends 3,000 a month and expects pensions of 1,000 a month together. They'd like to stop 5 years before the pensions start.</p>
+<ul><li>Spending left to cover: 2,000 a month. 2,000 × 12 ÷ 4% = 600,000.</li><li>The 5 years before the pensions start: 5 × 12,000 = 60,000.</li><li>Together: <strong>660,000</strong> instead of 900,000.</li></ul>
+<p>Our guide on <a href="../../blog/freedom-number/">finding your family's freedom number</a> goes through each step and its limits. Not there yet? <a href="../../blog/coast-fire-for-couples/">Coast FIRE for couples</a> explains the stage before.</p>
+<h2>Questions</h2>
+<h3>How do I work out my freedom number?</h3>
+<p>Take what you spend in a month, multiply it by 12, then divide by 4%. That's the same as 25 times your yearly spending. Someone who spends 3,000 a month gets 900,000.</p>
+<h3>Is the 4% rule still valid?</h3>
+<p>It's a useful starting point, not a guarantee. It comes from past US markets and was built for 30 years. For a longer time without work, many people use 3.5% or 3%, which gives a higher number.</p>
+<h3>Does my home count toward the number?</h3>
+<p>Usually not. You can't pay for groceries with a home you live in. Count money you could draw on: savings, investments and pension pots.</p>
+<h3>Should a couple work out one number or two?</h3>
+<p>One number is easiest if you share your costs: use what your household spends in a month. If you keep your money apart, each of you can run it with your own spending.</p>
+<h3>Does this calculator save what I type?</h3>
+<p>No. The math runs in your browser. The amount is never saved or sent, and there's no sign-up.</p>
+<h2 id="app">Now see where you stand today</h2>
+<p>The number is where you'd like to get to. The other half is where you are now. <a href="../">GeldSpace</a> shows what you own, minus what you owe, in one number. You type it in yourself, so there's no bank login. It works for two, or just for you, and it's free to download.</p>
+<div class="stores">
+    <a class="store" href="https://apps.apple.com/app/geldspace-wealth-tracker/id6824031504?ct=geldspace-freedom" data-store="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.8-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.zweikarta.geldspace.app&amp;referrer=utm_source%3Dzweikarta.com%26utm_medium%3Dwebsite%26utm_campaign%3Dgeldspace-freedom" data-store="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zM16.4 15.5l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zM16.5 15.4 13.2 12l-9.6 9.7c.4.4.9.4 1.6.1l11.3-6.4M16.5 8.6 5.2 2.2C4.5 1.8 4 1.9 3.6 2.3l9.6 9.7 3.3-3.4z"/></svg>Get it on Google Play</a>
+  </div>
+<p style="margin-top:18px">No app needed: try the <a href="../net-worth/">net worth calculator</a>.</p>
+</article>
+</main>
+<footer class="wrap"><nav aria-label="Legal"><a href="../">GeldSpace</a><a href="../../blog/">Blog</a><a href="../../privacy/">Privacy</a><a href="../../imprint/">Imprint</a></nav></footer>
+<script>
+/* Spending x 12 / 4% (app spec FRN-30). The amount stays in this page: never stored, never sent. */
+(function () {
+  var inp = document.getElementById("spend"), num = document.getElementById("num"), math = document.getElementById("math"),
+      cap = document.getElementById("cap"), sym = document.getElementById("sym"), cur = "€", MAX = 1000000, started = false;
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function read() {
+    var s = inp.value.replace(/\s/g, "").replace(/[.,]\d{1,2}$/, "").replace(/\D/g, "");
+    return Math.min(parseInt(s, 10) || 0, MAX);
+  }
+  function show() {
+    var n = read();
+    sym.textContent = cur;
+    num.textContent = n ? cur + fmt(n * 300) : "–";
+    math.textContent = n ? cur + fmt(n) + " × 12 ÷ 4%" : "Type what you spend in a month.";
+  }
+  inp.addEventListener("focus", function () { var n = read(); inp.value = n || ""; inp.select(); });
+  inp.addEventListener("blur", function () { var n = read(); inp.value = n ? fmt(n) : ""; });
+  inp.addEventListener("input", function () {
+    cap.textContent = "A first estimate";
+    if (!started) { started = true; if (window.gtag) gtag("event", "freedom_start"); }
+    show();
+  });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") inp.blur(); });
+  document.querySelectorAll(".cur button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      cur = b.getAttribute("data-c");
+      document.querySelectorAll(".cur button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      show();
+    });
+  });
+  show();
+})();
+</script>
+<script src="../../assets/consent.js" defer></script>
+</body></html>
