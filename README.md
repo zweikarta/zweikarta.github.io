@@ -52,7 +52,7 @@ Using Forward Email's free plan. Add at GoDaddy DNS:
 Note: on the free plan the TXT record is public, so the Gmail address can be looked up. Delete any other MX records GoDaddy added.
 
 ## GeldSpace screens
-`assets/geldspace/*.png` are rendered from the design canvas (MktScreens artboard: OvLoanA → home-mine, OvOurs → home-ours, MonthlyHub → monthly). Re-export them when the designs change.
+`assets/geldspace/*.png` are screenshots of the app's next version (2.0.0) with made-up example data, in a neutral phone frame (592 x 1276, transparent corners): home-mine, home-ours, monthly. The blog posts use copies (`ours.png`, `monthly.png` plus WebP). When 2.0 is in the stores, remove the "next version" notes (`shot-note` in `index.html` and `geldspace/index.html`, and the line in `tools/build_blog.py`).
 
 ## Fonts
 Bricolage Grotesque (SIL Open Font License, `assets/fonts/OFL.txt`) is self-hosted in `assets/fonts/`, so the site makes no requests to Google Fonts. The GeldSpace net worth page uses the same Bricolage files from an inline `@font-face`. `assets/geldspace/icon.svg` is the GeldSpace app icon (BRD-01) as SVG. Home and GeldSpace pages use `assets/studio.css`; legal pages use `assets/site.css`.

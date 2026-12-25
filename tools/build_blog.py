@@ -388,6 +388,7 @@ def build_post(p, all_posts):
 {inner}
       <a class="btn btn-light" href="{app['url']}">{esc(app['cta'])}</a>
       <p class="post-app-note">{status_html(app, "blog-" + slug)}</p>
+      <p class="post-app-note">The screen shows the next version, with example numbers. Some features will be paid.</p>
     </div>
     {picture(slug, src, w, h, app['name'] + " on a phone", "250px", ' loading="lazy" decoding="async"')}
   </aside>"""
