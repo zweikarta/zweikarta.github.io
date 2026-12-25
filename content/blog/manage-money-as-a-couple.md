@@ -61,7 +61,7 @@ There's no right answer here. What matters is that you both chose it, and that y
 
 **Agree on what's shared.** Write down what belongs to the two of you: the joint account, the savings pot, the flat, the car loan. It sounds obvious, but many couples have never said it out loud.
 
-**Look at what you own, not only what you spend.** Tracking every coffee is tiring and leads to arguments. Looking at the bigger picture is calmer: everything you own together, minus what you owe. That's your shared net worth, and it tells you far more about where you're heading.
+**Look at what you own, not only what you spend.** Tracking every coffee is tiring and leads to arguments. Looking at the bigger picture is calmer: everything you own together, minus what you owe. That's your shared net worth (our [free calculator](/geldspace/net-worth/) adds it up in your browser), and it tells you far more about where you're heading.
 
 **Check in once a month.** Pick a fixed day, like the first of the month, and keep it short, around fifteen minutes. You can follow our [step-by-step guide on how to talk about money as a couple](/blog/how-to-talk-about-money-as-a-couple/) for a calm 3-question agenda. A fixed day means nobody has to be the one who says "we need to talk about money".
 

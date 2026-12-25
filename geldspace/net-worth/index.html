@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Where do we stand? · GeldSpace</title>
-<meta name="description" content="Add what you share, roughly. Watch the fog lift and see where you stand together. Free, and your numbers are never saved or sent.">
+<title>Net Worth Calculator for Couples, Free · GeldSpace</title>
+<meta name="description" content="Work out your net worth as a couple in two minutes: what you own together, minus what you owe. Free, no sign-up, and your numbers never leave the page.">
 <meta name="theme-color" content="#F2F2F7">
 <link rel="canonical" href="https://zweikarta.com/geldspace/net-worth/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zweikarta">
-<meta property="og:title" content="Where do we stand? Lift the fog in two minutes">
+<meta property="og:title" content="Net worth calculator for couples: where do we stand?">
 <meta property="og:description" content="Add what you share, roughly. See where you stand together. Free, and your numbers are never saved or sent.">
 <meta property="og:url" content="https://zweikarta.com/geldspace/net-worth/">
 <meta property="og:image" content="https://zweikarta.com/assets/og/geldspace.jpg">
@@ -13,6 +13,96 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GeldSpace: bring your wealth into one clear space.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://zweikarta.com/geldspace/net-worth/#tool",
+   "name": "Net worth calculator for couples",
+   "url": "https://zweikarta.com/geldspace/net-worth/",
+   "description": "Work out your net worth as a couple in two minutes: what you own together, minus what you owe. Free, no sign-up, and your numbers never leave the page.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://zweikarta.com/#org",
+    "name": "Zweikarta",
+    "url": "https://zweikarta.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Zweikarta",
+     "item": "https://zweikarta.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "GeldSpace",
+     "item": "https://zweikarta.com/geldspace/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Net worth calculator for couples",
+     "item": "https://zweikarta.com/geldspace/net-worth/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do you calculate net worth as a couple?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add up what you own together, such as savings, investments and your home at a rough sale value. Then subtract what you owe together, such as the mortgage, loans and card balances. The result is your shared net worth."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should we include money that's only in one name?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That's up to the two of you. This calculator counts what you share. If you want one household number, type in everything you both own and owe, whoever's name it's in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if our net worth is negative?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Then you owe more than you own right now. That's common with a new mortgage or student loans. It's a starting point, and the useful comparison is with your own number next month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this calculator save our numbers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The math runs in your browser. Your amounts are never saved or sent, and there's no sign-up."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="../../assets/geldspace/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -23,8 +113,10 @@
 :root{--canvas:#F2F2F7;--ours:#B84A35;--ours-ink:#5C2318;--ours-tint:#FBEAE5;--mine:#1F7A76;--mine-ink:#134B48;--mine-tint:#E3F1F0;--dip:#9A5614;--text:#1C1C1E;--muted:#636366;--line:#D8D8DE;--faint:#C7C7CC;
  --display:"Bricolage",-apple-system,"Segoe UI",Roboto,sans-serif;--body:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--canvas);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--canvas);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
+/* The scene fills one screen. The transform makes its position:fixed children stick to the stage, not the window, so the guide can scroll below it. */
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;transform:translateZ(0)}
 .sky,.sky2{position:fixed;inset:0;background:linear-gradient(180deg,#E4E4EA 0%,#F2F2F7 60%)}
 .sky2{background:linear-gradient(180deg,#F8D9CF 0%,var(--ours-tint) 45%,#FFF7F3 70%);opacity:0;transition:opacity 2.4s ease}
 .land{position:fixed;inset:0;transition:filter 2s ease}
@@ -39,8 +131,9 @@ button{font:inherit;cursor:pointer}
 .wm{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;letter-spacing:-.02em;color:var(--mine-ink);font-size:19px;text-decoration:none}.wm img{display:block;width:26px;height:26px}
 .cur{border:0;background:rgba(255,255,255,.8);border-radius:20px;padding:6px 14px;font-weight:700;color:var(--mine-ink)}
 .title{position:fixed;left:0;right:0;top:13vh;text-align:center;padding:0 20px;z-index:3;transition:opacity .8s,transform .8s}
-.title h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,64px);letter-spacing:-1.8px;line-height:1.02;color:var(--mine-ink)}
-.title p{margin:12px 0 0;color:var(--muted);font-size:17px}
+.title h1{margin:0 0 12px;font-size:15px;font-weight:700;letter-spacing:.2px;color:var(--ours)}
+.title .big{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,64px);letter-spacing:-1.8px;line-height:1.02;color:var(--mine-ink)}
+.title .sub{margin:12px 0 0;color:var(--muted);font-size:17px}
 /* dock */
 .dock{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:3;
  background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-radius:28px;padding:18px;box-shadow:0 20px 50px rgba(19,75,72,.14);transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .6s}
@@ -90,7 +183,7 @@ button{font:inherit;cursor:pointer}
 .store{flex:1;min-width:230px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;text-decoration:none;border-radius:12px;padding:11px 14px;font-weight:600;font-size:14.5px}
 .store svg{width:18px;height:18px;flex:none}
 .again{display:block;margin:10px auto 0;border:0;background:none;color:var(--muted);font-weight:600;font-size:14.5px}
-.note{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.note a{color:inherit}.note{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
 .demo{background:var(--mine-ink);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:1.4px;padding:5px 12px;border-radius:20px}
 .foot{display:flex;justify-content:center;gap:14px;margin-top:6px;font-size:12.5px}
 .foot a{color:var(--muted);text-decoration:none}.foot a:hover{text-decoration:underline}
@@ -103,17 +196,35 @@ body.lifted .sun{transform:translate(-50%,30%);box-shadow:0 0 140px 40px rgba(22
 body.lifted .rays{opacity:1}
 @media (max-height:720px){.title{top:9vh}.res{top:8vh}.path{margin-top:18px}.tag{font-size:15px}}
 @media (max-height:640px){.res{top:6vh}.num{font-size:clamp(44px,10vw,80px)}.path{margin-top:12px}}
-@media (max-width:520px){.dock{padding:14px}.active input{font-size:30px}.active .in span{font-size:28px}.chip{font-size:13px;padding:7px 10px}.title p{font-size:15.5px}}
+@media (max-width:520px){.dock{padding:14px}.active input{font-size:30px}.active .in span{font-size:28px}.chip{font-size:13px;padding:7px 10px}.title .sub{font-size:15.5px}}
 /* Short screens (landscape phones, big text): result and card flow and scroll instead of overlapping */
-@media (max-height:560px){body.lifted{overflow:visible;height:auto}body.lifted .top{position:absolute}html:has(body.lifted){overflow:auto}
+@media (max-height:560px){body.lifted .stage{overflow:hidden;height:auto;min-height:100svh}body.lifted .top{position:absolute}
  body.lifted .res,body.lifted .app{position:relative;top:auto;left:auto;bottom:auto;margin:84px auto 0;transform:none}
  body.lifted .app{display:none;margin:24px auto 24px}body.lifted .app.show{display:block}}
+/* Guide below the scene */
+.guide{background:#fff;padding:56px 24px 64px;font-size:17px;line-height:1.6}
+.guide>*{max-width:680px;margin-left:auto;margin-right:auto}
+.guide h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-size:28px;color:var(--mine-ink);margin-top:44px;margin-bottom:12px}
+.guide h2:first-child{margin-top:0}
+.guide h3{font-size:17px;margin-top:22px;margin-bottom:4px}
+.guide p{margin-top:0;margin-bottom:14px}
+.guide a:not(.store){color:var(--mine);font-weight:600}
+.guide li{margin-bottom:6px}
+.guide table{width:100%;border-collapse:collapse;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.guide th,.guide td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.guide .n{text-align:right;padding-right:0}
+.guide .sum td{font-weight:700;border-bottom:0}
+.guide .eg{color:var(--muted);font-size:15px}
+.guide .stores{margin-top:18px}
+.guide .foot{margin-top:40px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 /* Consent banner (assets/consent.js) sits at the top here, so it never covers the input dock */
 .zk-consent{bottom:auto!important;top:68px}
 </style>
 <script src="../../assets/consent.js" defer></script>
 </head><body>
+<main>
+<div class="stage">
 <div class="sky"></div><div class="sky2"></div>
 <div class="land" id="land" aria-hidden="true">
   <div class="sun"><i class="rays"></i></div>
@@ -126,13 +237,13 @@ body.lifted .rays{opacity:1}
 <canvas id="fog" aria-hidden="true"></canvas>
 <header class="top"><a class="wm" href="../"><img src="../../assets/geldspace/icon.svg" alt="" width="26" height="26">GeldSpace</a><button class="cur" id="cur" aria-label="Change currency">€</button></header>
 
-<div class="title"><h1>Can't see where<br>you stand?</h1><p>Add what you share. Rough is fine.<br>Watch the fog lift.</p></div>
+<div class="title"><h1>Net worth calculator for couples</h1><p class="big">Can't see where<br>you stand?</p><p class="sub">Add what you share. Rough is fine.<br>Watch the fog lift.</p></div>
 
 <section class="dock" id="dock">
   <div class="active"><div class="f"><label id="lbl" for="amt">Shared accounts and cash</label><div class="in"><span class="s">€</span><input id="amt" inputmode="numeric" autocomplete="off" placeholder="0"></div></div><button class="ok" id="ok" aria-label="Next">→</button></div>
   <div class="chips" id="chips"></div>
   <button class="lift" id="lift" disabled>Lift the fog</button>
-  <p class="note">Only shared money. Your numbers never leave this page.</p>
+  <p class="note">Only shared money. Your numbers never leave this page. <a href="#guide">How it works</a></p>
   <footer><nav class="foot" aria-label="Legal"><a href="../../privacy/">Privacy</a><a href="../../imprint/">Imprint</a></nav></footer>
 </section>
 
@@ -151,6 +262,73 @@ body.lifted .rays{opacity:1}
   <button class="again" id="again">Start again</button>
   <nav class="foot"><a href="../">About GeldSpace</a><a href="../privacy/">Privacy</a><a href="../../imprint/">Imprint</a></nav>
 </section>
+</div>
+
+<article class="guide" id="guide">
+<h2>How to work out your net worth as a couple</h2>
+<p>Your shared net worth is one number: <strong>what you own together, minus what you owe together</strong>. The calculator above asks for seven rough amounts and does the math. It works in euros, pounds or dollars, and it takes about two minutes.</p>
+<ol>
+<li>Open your banking app and type in what's in your shared accounts.</li>
+<li>Go through the rest: savings, home, car, mortgage, loans and cards. Skip what doesn't apply.</li>
+<li>Press “Lift the fog” to see your number.</li>
+</ol>
+<p>Rough is fine. A number that's nearly right tells you far more than no number at all.</p>
+
+<h2>What to add</h2>
+<table>
+<thead><tr><th>What you own</th><th>What you owe</th></tr></thead>
+<tbody>
+<tr><td>Shared accounts and cash</td><td>Mortgage left to pay</td></tr>
+<tr><td>Savings, investments, and pensions with a balance</td><td>Loans and car finance</td></tr>
+<tr><td>Your home, at a rough sale value</td><td>Card balances you don't clear each month</td></tr>
+<tr><td>Car and other things you could sell</td><td></td></tr>
+</tbody>
+</table>
+<p>For loans, use the amount still to pay, not the monthly payment. For the home, look at what similar homes nearby sold for and stay a little cautious. If you wonder whether it belongs there at all, read <a href="../../blog/home-in-net-worth/">should you count your home in your net worth?</a></p>
+
+<h2>An example</h2>
+<p class="eg"><strong>EXAMPLE.</strong> A made-up couple with invented numbers. The math is the same in any currency.</p>
+<table>
+<thead><tr><th>Item</th><th class="n">Own</th><th class="n">Owe</th></tr></thead>
+<tbody>
+<tr><td>Shared accounts and cash</td><td class="n">8,400</td><td class="n"></td></tr>
+<tr><td>Savings and investments</td><td class="n">21,000</td><td class="n"></td></tr>
+<tr><td>Home</td><td class="n">310,000</td><td class="n"></td></tr>
+<tr><td>Car and other things</td><td class="n">9,000</td><td class="n"></td></tr>
+<tr><td>Mortgage left to pay</td><td class="n"></td><td class="n">214,000</td></tr>
+<tr><td>Loans and car finance</td><td class="n"></td><td class="n">6,500</td></tr>
+<tr><td>Credit cards</td><td class="n"></td><td class="n">900</td></tr>
+<tr class="sum"><td>Total</td><td class="n">348,400</td><td class="n">221,400</td></tr>
+</tbody>
+</table>
+<p>348,400 − 221,400 = <strong>127,000</strong>. That's what they own together once everything they owe is taken off.</p>
+
+<h2>Shared, private, or everything?</h2>
+<p>You don't need joint accounts to have a shared number. Many couples count what belongs to both of them, and each keep a private number next to it. Others prefer one total for the household. Both work, as long as you count the same way every time. Our guide on <a href="../../blog/net-worth-as-a-couple/">how to calculate your net worth as a couple</a> compares three ways, with an example.</p>
+
+<h2>What to do with the number</h2>
+<p>Write down the date and look again in a month. One number says little on its own. Two or three in a row show which way you're going. Compare with your own last month, not with other people. Once a year, take an hour and look at the whole picture in an <a href="../../blog/annual-money-meeting/">annual money meeting</a>.</p>
+
+<h2>Questions</h2>
+<h3>How do you calculate net worth as a couple?</h3>
+<p>Add up what you own together, such as savings, investments and your home at a rough sale value. Then subtract what you owe together, such as the mortgage, loans and card balances. The result is your shared net worth.</p>
+<h3>Should we include money that's only in one name?</h3>
+<p>That's up to the two of you. This calculator counts what you share. If you want one household number, type in everything you both own and owe, whoever's name it's in.</p>
+<h3>What if our net worth is negative?</h3>
+<p>Then you owe more than you own right now. That's common with a new mortgage or student loans. It's a starting point, and the useful comparison is with your own number next month.</p>
+<h3>Does this calculator save our numbers?</h3>
+<p>No. The math runs in your browser. Your amounts are never saved or sent, and there's no sign-up.</p>
+
+<h2>Keep it up to date</h2>
+<p><a href="../">GeldSpace</a> is our free net worth tracker for couples, and for people on their own. You type each number yourself, so there's no bank login. Once a month you update what changed. What's in Mine stays private, and Ours is what you both see.</p>
+<div class="stores">
+    <a class="store" href="https://apps.apple.com/app/geldspace-wealth-tracker/id6824031504?ct=geldspace-networth-guide" data-store="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.8-4.1zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.zweikarta.geldspace.app&amp;referrer=utm_source%3Dzweikarta.com%26utm_medium%3Dwebsite%26utm_campaign%3Dgeldspace-networth-guide" data-store="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zM16.4 15.5l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zM16.5 15.4 13.2 12l-9.6 9.7c.4.4.9.4 1.6.1l11.3-6.4M16.5 8.6 5.2 2.2C4.5 1.8 4 1.9 3.6 2.3l9.6 9.7 3.3-3.4z"/></svg>Get it on Google Play</a>
+  </div>
+<p class="eg" style="margin-top:18px">This page is a calculator, not financial advice.</p>
+<nav class="foot" aria-label="More"><a href="../">About GeldSpace</a><a href="../../blog/">Blog</a><a href="../../privacy/">Privacy</a><a href="../../imprint/">Imprint</a></nav>
+</article>
+</main>
 <div class="sr" aria-live="polite" id="live"></div>
 
 <script>

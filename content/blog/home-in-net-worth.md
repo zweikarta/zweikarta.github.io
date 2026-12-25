@@ -50,6 +50,8 @@ The second number is the one that matters for anything you want to fund from you
 - **With the home:** 405,000 − 216,000 = **189,000**
 - **Without the home:** 85,000 − 6,000 = **79,000**
 
+To try it with your own numbers, use our free [net worth calculator for couples](/geldspace/net-worth/), once with the home and once without.
+
 The flat accounts for 110,000 of their 189,000, more than half. If house prices in their area rise 10%, their net worth jumps by 32,000 without them doing anything. If prices fall, it drops just as fast. Without the home, their number moves only when they save, pay off debt, or their investments change.
 
 ## How to value your home
