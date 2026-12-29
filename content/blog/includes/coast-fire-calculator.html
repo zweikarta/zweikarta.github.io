@@ -1,0 +1,67 @@
+<style>
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 26px;margin:0 0 28px}
+.tool-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tool label{display:block;font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
+.tool input{width:100%;height:48px;margin-top:6px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;color:var(--fg);font:700 1.5rem var(--body);font-variant-numeric:tabular-nums}
+.tool input:focus{outline:0;border-color:var(--mine)}
+.tool .tool-out{margin:24px 0 8px}
+.tool table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tool th,.tool td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;vertical-align:top}
+.tool thead th{font-size:14px;color:var(--muted)}
+.tool tbody th{font-weight:400}
+.tool td:nth-child(2){font-weight:700}
+.tool .tool-note{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+@media(max-width:600px){.tool{padding:20px}.tool-in{grid-template-columns:1fr;gap:16px}}
+</style>
+<div class="tool" id="coast-tool">
+<div class="tool-in">
+<div><label for="cf-spend">You two spend a month</label><input id="cf-spend" type="text" inputmode="numeric" autocomplete="off" maxlength="12" value="4,000"></div>
+<div><label for="cf-years">Years until you'd use it</label><input id="cf-years" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="25"></div>
+<div><label for="cf-have">Invested today, together</label><input id="cf-have" type="text" inputmode="numeric" autocomplete="off" maxlength="14" value="450,000"></div>
+</div>
+<div class="tool-out" role="status">
+<p id="cf-goal"><strong>Example.</strong> Freedom number: 1,200,000</p>
+<table><thead><tr><th scope="col">Growth a year, after inflation</th><th scope="col">Coast number today</th><th scope="col">Where you are</th></tr></thead><tbody>
+<tr data-r="3"><th scope="row">3%</th><td>573,000</td><td>123,000 to go</td></tr>
+<tr data-r="4"><th scope="row">4%</th><td>450,000</td><td>Reached</td></tr>
+<tr data-r="5"><th scope="row">5%</th><td>354,000</td><td>Reached</td></tr>
+</tbody></table>
+</div>
+<p class="tool-note">Any currency. Nothing you type is stored or sent. Coast numbers are rounded to the nearest 1,000, pensions are left out, and the growth rates are assumptions. A rough check, not a forecast or advice.</p>
+</div>
+<script>
+/* Freedom number = spend x 12 x 25. Coast number = freedom number / (1 + r)^years. Amounts stay in this page. */
+(function () {
+  var el = function (id) { return document.getElementById(id); },
+      spend = el("cf-spend"), years = el("cf-years"), have = el("cf-have"), goal = el("cf-goal"),
+      rows = document.querySelectorAll("#coast-tool tbody tr"), touched = false;
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function read(i, max) {
+    var s = i.value.replace(/\s/g, "").replace(/[.,]\d{1,2}$/, "").replace(/\D/g, "");
+    return s === "" ? null : Math.min(parseInt(s, 10), max);
+  }
+  function show() {
+    var s = read(spend, 1000000), y = read(years, 60), h = read(have, 1000000000), ok = s && y !== null;
+    goal.textContent = ok ? (touched ? "" : "Example. ") + "Freedom number: " + fmt(s * 300)
+                          : "Type your monthly spending and the years.";
+    rows.forEach(function (tr) {
+      var c = tr.children, n = ok ? Math.round(s * 300 / Math.pow(1 + tr.dataset.r / 100, y) / 1000) * 1000 : 0;
+      c[1].textContent = ok ? fmt(n) : "–";
+      c[2].textContent = !ok || h === null ? "–" : h >= n ? "Reached" : fmt(n - h) + " to go";
+    });
+  }
+  [[spend, 1000000], [years, 60], [have, 1000000000]].forEach(function (f) {
+    var i = f[0];
+    i.addEventListener("focus", function () { var n = read(i, f[1]); i.value = n === null ? "" : n; i.select(); });
+    i.addEventListener("blur", function () { var n = read(i, f[1]); i.value = n === null ? "" : fmt(n); });
+    i.addEventListener("input", function () {
+      if (!touched) { touched = true; if (window.gtag) gtag("event", "coast_start"); }
+      show();
+    });
+    i.addEventListener("keydown", function (e) { if (e.key === "Enter") i.blur(); });
+  });
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","@id":"https://zweikarta.com/blog/coast-fire-for-couples/#tool","name":"Coast FIRE calculator for couples","url":"https://zweikarta.com/blog/coast-fire-for-couples/","description":"See your coast number at 3%, 4% and 5% yearly growth. Free, no sign-up, nothing you type is stored.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://zweikarta.com/#org"}}
+</script>

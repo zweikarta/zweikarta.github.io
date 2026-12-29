@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coast FIRE for Couples: When One of You Wants to Slow Down · Zweikarta</title>
-<meta name="description" content="Coast FIRE is when your investments can grow to your freedom number without new savings. What it means for a couple, how to work it out, and an example.">
+<title>Coast FIRE Calculator for Couples, With an Example · Zweikarta</title>
+<meta name="description" content="Free Coast FIRE calculator for couples: see if what you&#x27;ve invested could grow to your freedom number at 3%, 4% and 5%. No sign-up, nothing is stored.">
 <link rel="canonical" href="https://zweikarta.com/blog/coast-fire-for-couples/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Zweikarta">
-<meta property="og:title" content="Coast FIRE for Couples: When One of You Wants to Slow Down · Zweikarta">
-<meta property="og:description" content="Coast FIRE is when your investments can grow to your freedom number without new savings. What it means for a couple, how to work it out, and an example.">
+<meta property="og:title" content="Coast FIRE Calculator for Couples, With an Example · Zweikarta">
+<meta property="og:description" content="Free Coast FIRE calculator for couples: see if what you&#x27;ve invested could grow to your freedom number at 3%, 4% and 5%. No sign-up, nothing is stored.">
 <meta property="og:url" content="https://zweikarta.com/blog/coast-fire-for-couples/">
 <meta property="og:image" content="https://zweikarta.com/assets/blog/coast-fire-for-couples/cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Zweikarta blog" href="https://zweikarta.com/blog/feed.xml">
 <meta property="article:published_time" content="2026-12-22">
-<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-29">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,13 +26,13 @@
     {
       "@type": "BlogPosting",
       "@id": "https://zweikarta.com/blog/coast-fire-for-couples/#post",
-      "headline": "Coast FIRE for Couples: When One of You Wants to Slow Down",
-      "description": "Coast FIRE is when your investments can grow to your freedom number without new savings. What it means for a couple, how to work it out, and an example.",
+      "headline": "Coast FIRE Calculator for Couples, With an Example",
+      "description": "Free Coast FIRE calculator for couples: see if what you've invested could grow to your freedom number at 3%, 4% and 5%. No sign-up, nothing is stored.",
       "image": "https://zweikarta.com/assets/blog/coast-fire-for-couples/cover.jpg",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-29",
       "inLanguage": "en",
-      "wordCount": 1051,
+      "wordCount": 1100,
       "mainEntityOfPage": "https://zweikarta.com/blog/coast-fire-for-couples/",
       "author": {
         "@type": "Organization",
@@ -141,9 +141,79 @@
     <p class="kicker">Key Takeaways · Summary</p>
 <ul><li>Coast number = freedom number ÷ (1 + yearly growth)^years.</li><li>The result depends heavily on the growth rate you assume. Use a cautious one and check it each year.</li><li>For couples, the real question is: can our current income cover our spending if one of us slows down?</li></ul>
   </aside>
-  <nav class="post-toc" aria-label="In this post"><p class="kicker">In this post</p><ol><li><a href="#what-is-coast-fire">What is Coast FIRE?</a></li><li><a href="#how-to-work-it-out">How to work it out</a></li><li><a href="#a-worked-example">A worked example</a></li><li><a href="#what-it-means-for-a-couple">What it means for a couple</a></li><li><a href="#questions-to-talk-through-together">Questions to talk through together</a></li><li><a href="#the-risks-to-be-honest-about">The risks to be honest about</a></li><li><a href="#where-geldspace-fits-in">Where GeldSpace fits in</a></li></ol></nav>
+  <nav class="post-toc" aria-label="In this post"><p class="kicker">In this post</p><ol><li><a href="#coast-fire-calculator">Coast FIRE calculator</a></li><li><a href="#what-is-coast-fire">What is Coast FIRE?</a></li><li><a href="#how-to-work-it-out">How to work it out</a></li><li><a href="#a-worked-example">A worked example</a></li><li><a href="#what-it-means-for-a-couple">What it means for a couple</a></li><li><a href="#questions-to-talk-through-together">Questions to talk through together</a></li><li><a href="#the-risks-to-be-honest-about">The risks to be honest about</a></li><li><a href="#where-geldspace-fits-in">Where GeldSpace fits in</a></li></ol></nav>
   <div class="post-body">
 <p>Many couples reach a point where one of them wants to change something: work part-time, care for a child or a parent, start something new, or simply rest. The usual answer is &quot;not yet, we need to save more&quot;. Coast FIRE is a way to check whether that&#x27;s actually true.</p>
+<h2 id="coast-fire-calculator">Coast FIRE calculator</h2>
+<p>Type your own numbers over the example. You&#x27;ll see three growth rates side by side, because nobody knows the future one.</p>
+<style>
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 26px;margin:0 0 28px}
+.tool-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tool label{display:block;font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
+.tool input{width:100%;height:48px;margin-top:6px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;color:var(--fg);font:700 1.5rem var(--body);font-variant-numeric:tabular-nums}
+.tool input:focus{outline:0;border-color:var(--mine)}
+.tool .tool-out{margin:24px 0 8px}
+.tool table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tool th,.tool td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35;vertical-align:top}
+.tool thead th{font-size:14px;color:var(--muted)}
+.tool tbody th{font-weight:400}
+.tool td:nth-child(2){font-weight:700}
+.tool .tool-note{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+@media(max-width:600px){.tool{padding:20px}.tool-in{grid-template-columns:1fr;gap:16px}}
+</style>
+<div class="tool" id="coast-tool">
+<div class="tool-in">
+<div><label for="cf-spend">You two spend a month</label><input id="cf-spend" type="text" inputmode="numeric" autocomplete="off" maxlength="12" value="4,000"></div>
+<div><label for="cf-years">Years until you'd use it</label><input id="cf-years" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="25"></div>
+<div><label for="cf-have">Invested today, together</label><input id="cf-have" type="text" inputmode="numeric" autocomplete="off" maxlength="14" value="450,000"></div>
+</div>
+<div class="tool-out" role="status">
+<p id="cf-goal"><strong>Example.</strong> Freedom number: 1,200,000</p>
+<table><thead><tr><th scope="col">Growth a year, after inflation</th><th scope="col">Coast number today</th><th scope="col">Where you are</th></tr></thead><tbody>
+<tr data-r="3"><th scope="row">3%</th><td>573,000</td><td>123,000 to go</td></tr>
+<tr data-r="4"><th scope="row">4%</th><td>450,000</td><td>Reached</td></tr>
+<tr data-r="5"><th scope="row">5%</th><td>354,000</td><td>Reached</td></tr>
+</tbody></table>
+</div>
+<p class="tool-note">Any currency. Nothing you type is stored or sent. Coast numbers are rounded to the nearest 1,000, pensions are left out, and the growth rates are assumptions. A rough check, not a forecast or advice.</p>
+</div>
+<script>
+/* Freedom number = spend x 12 x 25. Coast number = freedom number / (1 + r)^years. Amounts stay in this page. */
+(function () {
+  var el = function (id) { return document.getElementById(id); },
+      spend = el("cf-spend"), years = el("cf-years"), have = el("cf-have"), goal = el("cf-goal"),
+      rows = document.querySelectorAll("#coast-tool tbody tr"), touched = false;
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function read(i, max) {
+    var s = i.value.replace(/\s/g, "").replace(/[.,]\d{1,2}$/, "").replace(/\D/g, "");
+    return s === "" ? null : Math.min(parseInt(s, 10), max);
+  }
+  function show() {
+    var s = read(spend, 1000000), y = read(years, 60), h = read(have, 1000000000), ok = s && y !== null;
+    goal.textContent = ok ? (touched ? "" : "Example. ") + "Freedom number: " + fmt(s * 300)
+                          : "Type your monthly spending and the years.";
+    rows.forEach(function (tr) {
+      var c = tr.children, n = ok ? Math.round(s * 300 / Math.pow(1 + tr.dataset.r / 100, y) / 1000) * 1000 : 0;
+      c[1].textContent = ok ? fmt(n) : "–";
+      c[2].textContent = !ok || h === null ? "–" : h >= n ? "Reached" : fmt(n - h) + " to go";
+    });
+  }
+  [[spend, 1000000], [years, 60], [have, 1000000000]].forEach(function (f) {
+    var i = f[0];
+    i.addEventListener("focus", function () { var n = read(i, f[1]); i.value = n === null ? "" : n; i.select(); });
+    i.addEventListener("blur", function () { var n = read(i, f[1]); i.value = n === null ? "" : fmt(n); });
+    i.addEventListener("input", function () {
+      if (!touched) { touched = true; if (window.gtag) gtag("event", "coast_start"); }
+      show();
+    });
+    i.addEventListener("keydown", function (e) { if (e.key === "Enter") i.blur(); });
+  });
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","@id":"https://zweikarta.com/blog/coast-fire-for-couples/#tool","name":"Coast FIRE calculator for couples","url":"https://zweikarta.com/blog/coast-fire-for-couples/","description":"See your coast number at 3%, 4% and 5% yearly growth. Free, no sign-up, nothing you type is stored.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://zweikarta.com/#org"}}
+</script>
+<p>If only the 5% line says &quot;Reached&quot;, treat it as &quot;not yet&quot;. The steps behind the numbers are below.</p>
 <h2 id="what-is-coast-fire">What is Coast FIRE?</h2>
 <p>FIRE stands for financial independence, retire early. Your <a href="/blog/freedom-number/">freedom number</a> is the amount you&#x27;d need for your investments to cover your spending.</p>
 <p>Coast FIRE is a step before that. You&#x27;ve reached it when the money you already have, left to grow, would reach your freedom number by a set age. From then on, you only need to earn enough to cover what you spend today. Saving more still helps, but it&#x27;s no longer required.</p>

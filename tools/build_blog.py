@@ -41,6 +41,9 @@ The body is a small Markdown subset: ## and ### headings, paragraphs, - and 1. l
     ![Alt text](file.png "Optional caption")
 
 Image files live in assets/blog/<slug>/. Width and height are read from the file.
+
+A small tool or other raw HTML goes in content/blog/includes/ and is placed with a line
+`::: include <file>.html` (no closing `:::`).
 """
 import datetime
 import sys
@@ -199,6 +202,9 @@ def render_body(md, slug):
         img = re.fullmatch(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)', s)
         if not s:
             flush()
+        elif s.startswith("::: include "):
+            flush()
+            out.append((SRC / "includes" / s[len("::: include "):]).read_text(encoding="utf-8").strip())
         elif s.startswith("|") and s.endswith("|"):
             if para or items:
                 flush()
