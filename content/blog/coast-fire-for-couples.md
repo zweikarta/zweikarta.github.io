@@ -1,8 +1,9 @@
 ---
 title: Coast FIRE for couples: when one of you wants to slow down
-seo_title: Coast FIRE for Couples: When One of You Wants to Slow Down
-description: Coast FIRE is when your investments can grow to your freedom number without new savings. What it means for a couple, how to work it out, and an example.
+seo_title: Coast FIRE Calculator for Couples, With an Example
+description: Free Coast FIRE calculator for couples: see if what you've invested could grow to your freedom number at 3%, 4% and 5%. No sign-up, nothing is stored.
 date: 2026-12-22
+updated: 2026-12-29
 app: geldspace
 image: cover.jpg
 image_alt: Cover: two lines, one climbing and one levelling off, both reaching the same goal.
@@ -19,6 +20,14 @@ Coast FIRE is the point where what you've already invested could grow to your fr
 :::
 
 Many couples reach a point where one of them wants to change something: work part-time, care for a child or a parent, start something new, or simply rest. The usual answer is "not yet, we need to save more". Coast FIRE is a way to check whether that's actually true.
+
+## Coast FIRE calculator
+
+Type your own numbers over the example. You'll see three growth rates side by side, because nobody knows the future one.
+
+::: include coast-fire-calculator.html
+
+If only the 5% line says "Reached", treat it as "not yet". The steps behind the numbers are below.
 
 ## What is Coast FIRE?
 

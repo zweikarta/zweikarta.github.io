@@ -1,8 +1,9 @@
 ---
 title: The annual money meeting for couples: a one-hour agenda for the new year
 seo_title: Annual Money Meeting for Couples: A One-Hour Agenda
-description: A once-a-year money meeting for couples, in one hour: where you stand, what changed, what's coming, and one thing to try. With an agenda and questions.
+description: A once-a-year money meeting for couples, in one hour: where you stand, what changed, what's coming, and one thing to try. With a printable agenda.
 date: 2026-12-01
+updated: 2026-12-29
 app: geldspace
 image: cover.jpg
 image_alt: Cover: a calendar page marked with one hour for the year's money meeting.
@@ -69,6 +70,12 @@ Pick one or two things, not ten. For example:
 - Each keep a set amount a month to spend without asking.
 
 Write them down with a name next to each one.
+
+## Print the agenda
+
+One page with the four parts and room to write. Bring it to the table and keep it for next year.
+
+::: include money-meeting-agenda.html
 
 ## Questions that help the talk
 
